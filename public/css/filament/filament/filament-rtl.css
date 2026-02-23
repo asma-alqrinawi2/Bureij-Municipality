@@ -1,0 +1,32 @@
+/* RTL عام */
+body.fi-body { direction: rtl; }
+
+/* ===== ديسكتوب: ثبّت السايدبار يمين وادفع المحتوى ===== */
+@media (min-width: 1024px) {
+
+  /* ثبّت السايدبار يمين */
+  body.fi-body .fi-sidebar{
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 40 !important;
+  }
+
+  /* ادفع المحتوى حتى لا يدخل تحت السايدبار */
+  body.fi-body .fi-main,
+  body.fi-body main,
+  body.fi-body .fi-page,
+  body.fi-body .fi-layout,
+  body.fi-body .fi-page-content{
+    margin-right: var(--fi-sidebar-width, 18rem) !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* تحسين محاذاة الأيقونات RTL */
+body.fi-body .fi-sidebar-item .fi-sidebar-item-icon{
+  margin-left: .5rem;
+  margin-right: 0 !important;
+}

@@ -1,0 +1,131 @@
+/* =====================================================
+   Filament RTL + Right Sidebar (NO global rules)
+   Works for Filament v2 / v3 as best-effort
+   ===================================================== */
+
+/* Scope RTL داخل لوحة Filament فقط */
+body.fi-body,
+body.filament {
+  direction: rtl;
+  /* تقليل إحساس "الكِبر" لو ظهر */
+  font-size: 14px;
+}
+
+/* =======================
+   Filament v3 selectors
+   ======================= */
+@supports selector(.fi-sidebar) {
+  /* Sidebar يمين */
+  body.fi-body .fi-sidebar {
+    right: 0 !important;
+    left: auto !important;
+
+    border-left: 1px solid rgba(0,0,0,.08);
+    border-right: 0 !important;
+  }
+
+  /* أهم جزء: انقل حجز مساحة السايدبار من اليسار إلى اليمين */
+  @media (min-width: 1024px) {
+    /* بعض نسخ Filament تحجز padding-left على wrapper */
+    body.fi-body .fi-layout,
+    body.fi-body .fi-main {
+      padding-right: var(--fi-sidebar-width, 18rem) !important;
+      padding-left: 0 !important;
+    }
+  }
+
+  /* محاذاة عامة */
+  body.fi-body .fi-topbar,
+  body.fi-body .fi-breadcrumbs,
+  body.fi-body .fi-section-header,
+  body.fi-body .fi-ta-header,
+  body.fi-body .fi-ta-text {
+    text-align: right;
+  }
+
+  body.fi-body .fi-input,
+  body.fi-body .fi-select,
+  body.fi-body .fi-ta-textarea {
+    text-align: right;
+  }
+
+  body.fi-body .fi-ta-table thead th,
+  body.fi-body .fi-ta-table tbody td {
+    text-align: right;
+  }
+
+  /* أيقونة السايدبار */
+  body.fi-body .fi-sidebar-item .fi-sidebar-item-icon {
+    margin-left: .5rem;
+    margin-right: 0 !important;
+  }
+}
+
+/* =======================
+   Filament v2 selectors
+   ======================= */
+@supports selector(.filament-sidebar) {
+  :root { --sidebar-w: 16rem; } /* عدّلها إذا كان عرض السايدبار مختلف */
+
+  body.filament .filament-sidebar {
+    right: 0 !important;
+    left: auto !important;
+
+    border-left: 1px solid rgba(0,0,0,.08);
+    border-right: 0 !important;
+  }
+
+  /* انقل الحجز من اليسار إلى اليمين */
+  @media (min-width: 1024px) {
+    body.filament .filament-main {
+      padding-right: var(--sidebar-w) !important;
+      padding-left: 0 !important;
+    }
+  }
+
+  body.filament .filament-topbar,
+  body.filament .filament-breadcrumbs,
+  body.filament .filament-page-header {
+    text-align: right;
+  }
+
+  body.filament input,
+  body.filament select,
+  body.filament textarea {
+    text-align: right;
+  }
+}
+
+/* خط عربي (اختياري) */
+body.fi-body,
+body.filament {
+  font-family: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+/* ✅ لون ثانوي أصفر (مطابق تقريباً لأيقونة البحث) */
+:root{
+  --municipality-secondary: #F4C300; /* عدّله لو عندك HEX أدق */
+  --municipality-secondary-hover: #E0B200;
+  --municipality-secondary-text: #111827;
+}
+
+/* ✅ زر/إجراء أصفر جاهز للاستخدام داخل Filament */
+.fi-btn.btn-secondary,
+.fi-btn-secondary {
+  background: var(--municipality-secondary) !important;
+  border-color: var(--municipality-secondary) !important;
+  color: var(--municipality-secondary-text) !important;
+}
+
+.fi-btn.btn-secondary:hover,
+.fi-btn-secondary:hover {
+  background: var(--municipality-secondary-hover) !important;
+  border-color: var(--municipality-secondary-hover) !important;
+}
+
+/* ✅ لو تحب عناصر صغيرة مثل badges بالأصفر */
+.fi-badge.badge-secondary,
+.fi-badge-secondary {
+  background: color-mix(in srgb, var(--municipality-secondary) 18%, transparent) !important;
+  color: #92400e !important;
+  border: 1px solid color-mix(in srgb, var(--municipality-secondary) 35%, transparent) !important;
+}
